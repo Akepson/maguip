@@ -101,6 +101,10 @@
             <p class="bubble">Still my favourite person. Always.</p>
             <p class="bubble">I am so glad it is you.</p>
             <p class="bubble">And I would choose you all over again.</p>
+            <figure class="memory-polaroid">
+              <img id="photo-memory" src="assets/photo-memory.webp" alt="A little memory to keep close." loading="lazy">
+              <figcaption>A little moment to keep ♡</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -120,9 +124,13 @@
           <div class="player-card">
             <div class="album-cover"><strong id="track-title">OUR SONG</strong><span id="artist-name">JUST FOR YOU</span></div>
             <div class="track-meta"><b id="track-caption">Our song</b><small id="artist-caption">A little something for you</small></div>
-            <div class="player-controls">
-              <button type="button" class="play" id="play-toggle" aria-label="Play song">▶</button>
-            </div>
+            <iframe class="spotify-embed" id="spotify-player" title="Spotify player for your song"
+              src="https://open.spotify.com/embed/track/6QKpHmO41jkd9pTp0FfmHs?utm_source=generator"
+              width="100%" height="152" frameborder="0" allowfullscreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+            <a class="spotify-fallback" id="spotify-open" href="https://open.spotify.com/track/6QKpHmO41jkd9pTp0FfmHs"
+              target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
           </div>
           <div class="vinyl-area">
             <span class="music-notes top" aria-hidden="true">♫ ♪</span>
