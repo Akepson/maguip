@@ -1,16 +1,18 @@
 /* Personal details live here. Leave optional fields blank until the real details are ready. */
 const APP_CONFIG = {
-  secretCode: '1234',
-  recipientName: '',
-  senderName: '',
+  secretCode: '0508',
+  recipientName: 'My Shadow',
+  senderName: 'Lou',
   sharedMemory: '',
-  photoLeft: '',
-  photoRight: '',
-  photoLeftAlt: 'A favourite photo together',
-  photoRightAlt: 'Another favourite photo together',
-  audioUrl: '',
-  trackTitle: 'OUR SONG',
-  artistName: 'JUST FOR YOU'
+  photoLeft: 'assets/photo-bike.webp',
+  photoRight: 'assets/photo-my-shadow.webp',
+  photoMemory: 'assets/photo-memory.webp',
+  photoLeftAlt: 'Lou out cycling on a sunny day',
+  photoRightAlt: 'My Shadow smiling in the evening',
+  spotifyTrackId: '6QKpHmO41jkd9pTp0FfmHs',
+  spotifyUrl: 'https://open.spotify.com/track/6QKpHmO41jkd9pTp0FfmHs',
+  trackTitle: 'A SONG FOR US',
+  artistName: 'PICKED FOR YOU'
 };
 
 const pages = ['code', 'unlocked', 'tulips', 'playlist', 'letter', 'end'];
@@ -97,6 +99,7 @@ function addPhoto(targetId, source, altText) {
 }
 addPhoto('#photo-left', APP_CONFIG.photoLeft, APP_CONFIG.photoLeftAlt);
 addPhoto('#photo-right', APP_CONFIG.photoRight, APP_CONFIG.photoRightAlt);
+addPhoto('#photo-memory', APP_CONFIG.photoMemory, 'A little memory to keep close.');
 
 if (APP_CONFIG.recipientName.trim()) {
   $('#unlock-subtitle').textContent = 'I tucked a few little things in here for you, ' + APP_CONFIG.recipientName.trim() + '.';
@@ -114,47 +117,11 @@ $('#artist-name').textContent = APP_CONFIG.artistName;
 $('#track-caption').textContent = APP_CONFIG.trackTitle;
 $('#artist-caption').textContent = APP_CONFIG.artistName;
 
-const audio = $('#audio-track');
-const playButton = $('#play-toggle');
-const vinyl = $('#vinyl');
-const musicHint = $('#music-hint');
-let playing = false;
-if (APP_CONFIG.audioUrl) {
-  audio.src = APP_CONFIG.audioUrl;
-  musicHint.textContent = 'A little song, picked just for you. ♡';
-} else {
-  playButton.disabled = true;
-  musicHint.textContent = 'Your song will go here when it is ready. ♡';
-  playButton.setAttribute('aria-label', 'Add an audio file to enable playback');
+const spotifyPlayer = $('#spotify-player');
+const spotifyOpen = $('#spotify-open');
+if (spotifyPlayer && /^[A-Za-z0-9]+$/.test(APP_CONFIG.spotifyTrackId)) {
+  spotifyPlayer.src = 'https://open.spotify.com/embed/track/' + APP_CONFIG.spotifyTrackId + '?utm_source=generator';
 }
-playButton.addEventListener('click', async () => {
-  if (!APP_CONFIG.audioUrl) {
-    toast('Add your song file in APP_CONFIG.audioUrl first. ♡');
-    return;
-  }
-  try {
-    if (audio.paused) await audio.play();
-    else audio.pause();
-  } catch (error) {
-    toast('That song did not play. Have a quick look at the audio file.');
-  }
-});
-audio.addEventListener('play', () => {
-  playing = true;
-  vinyl.classList.add('playing');
-  playButton.textContent = 'Ⅱ';
-  playButton.setAttribute('aria-label', 'Pause song');
-});
-audio.addEventListener('pause', () => {
-  playing = false;
-  vinyl.classList.remove('playing');
-  playButton.textContent = '▶';
-  playButton.setAttribute('aria-label', 'Play song');
-});
-audio.addEventListener('ended', () => {
-  playing = false;
-  vinyl.classList.remove('playing');
-  playButton.textContent = '▶';
-  playButton.setAttribute('aria-label', 'Play song');
-});
+if (spotifyOpen) spotifyOpen.href = APP_CONFIG.spotifyUrl;
+
 renderCode();
