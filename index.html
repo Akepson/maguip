@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce3">
+  <meta name="description" content="A little surprise, made with love and saved just for you.">
+  <title>A little something for you ♡</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="scene" aria-label="A little surprise, made with love">
+    <section class="page active" id="page-code" aria-labelledby="code-title">
+      <span class="decoration bow" aria-hidden="true">🎀</span>
+      <div class="code-layout">
+        <div class="photo-pair" aria-label="Two photo frames">
+          <div class="heart-frame"><div class="heart-photo" id="photo-left">♡</div></div>
+          <div class="heart-frame"><div class="heart-photo" id="photo-right">♡</div></div>
+        </div>
+        <div class="code-panel">
+          <p class="eyebrow">A little something I made for you</p>
+          <h1 class="script-title" id="code-title" tabindex="-1">Do you remember our code? 💗</h1>
+          <div class="code-slots" id="code-slots" aria-label="Four-digit secret code">
+            <span class="slot">♡</span><span class="slot">♡</span><span class="slot">♡</span><span class="slot">♡</span>
+          </div>
+          <p class="feedback" id="code-feedback" aria-live="polite"></p>
+          <div class="keypad" aria-label="Number keypad">
+            <button type="button" class="key" data-key="1">1</button><button type="button" class="key" data-key="2">2</button><button type="button" class="key" data-key="3">3</button>
+            <button type="button" class="key" data-key="4">4</button><button type="button" class="key" data-key="5">5</button><button type="button" class="key" data-key="6">6</button>
+            <button type="button" class="key" data-key="7">7</button><button type="button" class="key" data-key="8">8</button><button type="button" class="key" data-key="9">9</button>
+            <button type="button" class="key" data-key="back" aria-label="Delete last digit">⌫</button><button type="button" class="key" data-key="0">0</button><button type="button" class="key enter" data-key="enter" aria-label="Unlock">♥</button>
+          </div>
+          <p class="hint">FOUR NUMBERS. ONE LITTLE MEMORY. ♡</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page centered" id="page-unlocked" aria-labelledby="unlocked-title">
+      <p class="eyebrow">I made this with you in mind</p>
+      <h1 class="heading" id="unlocked-title" tabindex="-1">You unlocked it</h1>
+      <p class="subtitle" id="unlock-subtitle">I tucked a few little things in here for you.</p>
+      <div class="gift-row">
+        <button type="button" class="gift" data-goto="tulips" aria-label="Open the flower surprise">
+          <span class="gift-art flowers" aria-hidden="true">💐</span><span class="gift-label">Some flowers</span>
+        </button>
+        <button type="button" class="gift" data-goto="playlist" aria-label="Open the music surprise">
+          <span class="gift-art music" aria-hidden="true">🎵</span><span class="gift-label">A song for us</span>
+        </button>
+        <button type="button" class="gift" data-goto="letter" aria-label="Open the letter surprise">
+          <span class="gift-art note" aria-hidden="true">💌</span><span class="gift-label">A little note</span>
+        </button>
+      </div>
+      <button type="button" class="pill primary" data-next="tulips">Come have a look&nbsp; →</button>
+    </section>
+
+    <section class="page" id="page-tulips" aria-labelledby="tulips-title">
+      <nav class="nav-row" aria-label="Page navigation">
+        <button type="button" class="pill ghost" data-back="unlocked">← Back</button>
+        <button type="button" class="pill" data-next="playlist">Next&nbsp; →</button>
+      </nav>
+      <div class="tulip-wrap">
+        <h2 class="heading" id="tulips-title" tabindex="-1">Your favorite tulips</h2>
+        <div class="tulip-stage">
+          <div class="quote-column">
+            <p class="bubble">I wish I could hand these to you right now.</p>
+            <p class="bubble">You make the little things feel special.</p>
+            <p class="bubble">I saw these and thought of you.</p>
+          </div>
+          <div class="bouquet-card">
+            <svg class="bouquet" viewBox="0 0 360 470" role="img" aria-label="A hand-drawn bouquet of pink tulips">
+              <defs>
+                <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5e8"/><stop offset="1" stop-color="#d5b9aa"/></linearGradient>
+                <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd4df"/><stop offset="1" stop-color="#d75d83"/></linearGradient>
+              </defs>
+              <g fill="none" stroke="#688d68" stroke-width="7" stroke-linecap="round">
+                <path d="M170 300Q145 210 92 105M179 302Q177 190 169 78M187 300Q218 205 268 112M164 308Q119 241 54 210M196 308Q247 245 310 210"/>
+              </g>
+              <g fill="#88a978">
+                <path d="M147 231Q89 184 76 132Q140 147 158 213Z"/><path d="M191 239Q244 178 273 164Q263 225 201 254Z"/>
+                <path d="M151 273Q91 255 58 220Q124 213 161 256Z"/><path d="M202 277Q259 248 300 249Q265 294 207 291Z"/>
+              </g>
+              <g fill="url(#petal)" stroke="#bb607d" stroke-width="3">
+                <path d="M67 116Q49 70 76 43Q84 68 96 37Q120 70 108 112Q90 135 67 116Z"/>
+                <path d="M148 91Q134 41 164 17Q171 43 184 12Q209 50 193 93Q172 113 148 91Z"/>
+                <path d="M248 126Q229 80 255 54Q265 80 277 48Q302 84 288 124Q268 145 248 126Z"/>
+                <path d="M36 217Q21 178 48 157Q57 178 68 151Q91 184 77 218Q57 237 36 217Z"/>
+                <path d="M286 218Q270 177 298 155Q307 179 319 150Q342 184 327 219Q306 238 286 218Z"/>
+              </g>
+              <g fill="#fff0f2" opacity=".8">
+                <path d="M80 111Q82 76 76 49Q100 80 96 114Z"/><path d="M166 90Q174 56 164 22Q191 57 183 94Z"/><path d="M267 124Q268 89 255 59Q282 88 277 128Z"/>
+              </g>
+              <path d="M61 253Q113 292 180 309Q245 293 300 249L254 414Q183 448 108 414Z" fill="url(#paper)" stroke="#c3a69e" stroke-width="2.5"/>
+              <path d="M61 253Q118 311 181 320Q242 305 300 249L276 345Q182 383 84 343Z" fill="#fff9ef" opacity=".75" stroke="#d7bcb0"/>
+              <path d="M180 356C127 314 91 344 131 371Q153 385 180 366C213 390 260 366 226 342Q203 329 180 354Z" fill="#e98ca8" stroke="#bb607d" stroke-width="2.5"/>
+              <path d="M180 356Q143 399 142 430Q171 420 187 376Q218 410 230 421Q233 390 190 355Z" fill="#f4aac0" stroke="#bb607d" stroke-width="2.5"/>
+              <ellipse cx="181" cy="358" rx="14" ry="12" fill="#f7c5d3" stroke="#bb607d" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="quote-column right">
+            <p class="bubble">Still my favourite person. Always.</p>
+            <p class="bubble">I am so glad it is you.</p>
+            <p class="bubble">And I would choose you all over again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-playlist" aria-labelledby="playlist-title">
+      <nav class="nav-row" aria-label="Page navigation">
+        <button type="button" class="pill ghost" data-back="tulips">← Back</button>
+        <button type="button" class="pill" data-next="letter">Next&nbsp; →</button>
+      </nav>
+      <div class="playlist-wrap">
+        <header class="playlist-head">
+          <h2 id="playlist-title" tabindex="-1">A song that feels like us</h2>
+          <p>I hear this one and think of you.</p>
+        </header>
+        <div class="music-layout">
+          <div class="player-card">
+            <div class="album-cover"><strong id="track-title">OUR SONG</strong><span id="artist-name">JUST FOR YOU</span></div>
+            <div class="track-meta"><b id="track-caption">Our song</b><small id="artist-caption">A little something for you</small></div>
+            <div class="player-controls">
+              <button type="button" class="play" id="play-toggle" aria-label="Play song">▶</button>
+            </div>
+          </div>
+          <div class="vinyl-area">
+            <span class="music-notes top" aria-hidden="true">♫ ♪</span>
+            <div class="vinyl" id="vinyl" aria-hidden="true"></div>
+            <span class="music-notes bottom" aria-hidden="true">♪ ♬</span>
+            <span class="music-note-hint" id="music-hint">Your song will go here when it is ready. ♡</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-letter" aria-labelledby="letter-title">
+      <nav class="nav-row" aria-label="Page navigation">
+        <button type="button" class="pill ghost" data-back="playlist">← Back</button>
+      </nav>
+      <div class="letter-wrap">
+        <h2 class="heading" id="letter-title" tabindex="-1">A letter, just for you</h2>
+        <span class="flower-sticker" aria-hidden="true">🌸</span>
+        <article class="letter-paper">
+          <p>I made this little page because I wanted to give you something you could come back to whenever you need a reminder of how much you mean to me.</p>
+          <p>You make my days better in ways I probably don't say often enough. I'm grateful for you, and for all the little moments we get to share.</p>
+          <p>No big speech. I love you, I'm glad it's you, and I'd choose you all over again.</p>
+          <p id="letter-memory" class="personal-memory" hidden></p>
+          <div class="letter-sign" id="letter-sign">Always yours 💗</div>
+        </article>
+        <span class="cat-sticker" aria-hidden="true">😽</span>
+        <div class="letter-next"><button type="button" class="pill primary" data-next="end">One last little thing&nbsp; →</button></div>
+      </div>
+    </section>
+
+    <section class="page centered" id="page-end" aria-labelledby="end-title">
+      <div class="end-heart" aria-hidden="true">♥</div>
+      <p class="eyebrow">For you, and only you</p>
+      <h2 class="heading" id="end-title" tabindex="-1">Always &amp; forever</h2>
+      <p class="subtitle">I hope this made you smile. That is all I wanted. ♡</p>
+      <button type="button" class="pill" id="restart">Come back to this whenever you like ↺</button>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="audio-track" preload="none"></audio>
+</body>
+</html>
