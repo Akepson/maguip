@@ -24,12 +24,14 @@ Laisse les champs facultatifs vides tant que les bons éléments ne sont pas pr�
 
 ## Parcours
 
-1. Saisir le code secret.
-2. Découvrir l'écran des trois surprises.
-3. Ouvrir les tulipes.
-4. Écouter la chanson.
-5. Lire la lettre.
-6. Arriver à l'écran final, avec la possibilité de recommencer.
+1. Enter the four-digit secret code.
+2. Reach the “You unlocked it” screen with four wrapped gifts.
+3. Pick a gift and open the animated box.
+4. Discover the tulips.
+5. Listen to the song through the Spotify player.
+6. Read “A Letter From My Heart”.
+7. Fill in the wishes for the relationship and the birthday wishlist.
+8. Reach the final screen, with the option to start again.
 
 ## Quelques règles pour la suite
 
@@ -96,3 +98,17 @@ This project is a plain static website, so it can be published directly from the
 4. After GitHub finishes publishing, open: https://akepson.github.io/maguip/
 
 The repository already includes `.nojekyll`; no build step or package installation is needed. The site and its photos will be public.
+
+
+## Four gifts and the opening sequence
+
+The unlocked screen now shows four wrapped boxes. Selecting a box opens a short gift-opening screen with an animated lid before revealing its content:
+
+- Flowers: the tulip bouquet and the shared photo.
+- Music: the selected Spotify track.
+- Letter: **A Letter From My Heart**, following the visual structure and wording from the supplied video reference.
+- Wishes: two questions for My Shadow — wishes for the relationship and a birthday wishlist — plus an optional note.
+
+The wishes form is intentionally client-side only. It does not send answers to a server or write them into this public repository. My Shadow can use the native share sheet where supported, copy the text, or download a plain-text note to send to Lou.
+
+Because the repository is public, personal answers should never be pasted into source files or committed to GitHub.
