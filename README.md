@@ -44,3 +44,27 @@ Laisse les champs facultatifs vides tant que les bons éléments ne sont pas pr�
 Le code à quatre chiffres est une petite porte symbolique, pas une protection de sécurité : il est vérifiable côté navigateur. Ne l'utilise pas pour protéger des informations privées.
 
 Cette version reproduit les écrans et interactions visibles dans la vidéo. Elle ne contient pas les photos, le code secret, ni le fichier audio originaux, car ces éléments ne sont pas fournis dans la vidéo.
+
+
+## Decisions confirmed
+
+These are the current product decisions and should guide future changes:
+
+- **Interface language:** English. Keep every visible interface label, hint, button, status and navigation item in English.
+- **Art direction:** faithful to the supplied video reference. Preserve the soft pink palette, romantic scrapbook feeling, handwritten-style headings, heart-shaped photo frames, bouquet, vinyl record and letter presentation.
+- **Scope:** reproduce the reference first. Do not introduce a new visual concept, extra sections, unrelated effects or unnecessary dependencies.
+- **Writing:** natural, warm and specific. Avoid generic AI-sounding declarations, exaggerated claims and invented relationship details. Personal facts must come from the project owner.
+- **Implementation:** maintain a lightweight HTML/CSS/JavaScript project. Prefer small, understandable changes and check the existing flow before changing it.
+
+## Reference-first visual checklist
+
+When refining the screens, compare them against the video and keep the same sequence:
+
+1. Four-digit passcode screen.
+2. Unlock confirmation with three gift choices.
+3. Tulips / flower reveal.
+4. Playlist with a vinyl record.
+5. Personal letter.
+6. Final “Always & forever” screen.
+
+A change is only considered an improvement when it makes the recreation more faithful, more usable or more personal without changing the reference's character.
