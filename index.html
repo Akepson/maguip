@@ -41,17 +41,42 @@
       <h1 class="heading" id="unlocked-title" tabindex="-1">You unlocked it</h1>
       <p class="subtitle" id="unlock-subtitle">I tucked a few little things in here for you.</p>
       <div class="gift-row">
-        <button type="button" class="gift" data-goto="tulips" aria-label="Open the flower surprise">
-          <span class="gift-art flowers" aria-hidden="true">💐</span><span class="gift-label">Some flowers</span>
+        <button type="button" class="gift" data-gift="tulips" aria-label="Open the flower gift">
+          <span class="gift-box" aria-hidden="true"><span class="gift-lid"><span class="gift-bow"></span></span><span class="gift-body"></span></span>
+          <span class="gift-label">Some flowers</span>
         </button>
-        <button type="button" class="gift" data-goto="playlist" aria-label="Open the music surprise">
-          <span class="gift-art music" aria-hidden="true">🎵</span><span class="gift-label">A song for us</span>
+        <button type="button" class="gift" data-gift="playlist" aria-label="Open the music gift">
+          <span class="gift-box" aria-hidden="true"><span class="gift-lid"><span class="gift-bow"></span></span><span class="gift-body"></span></span>
+          <span class="gift-label">A song for us</span>
         </button>
-        <button type="button" class="gift" data-goto="letter" aria-label="Open the letter surprise">
-          <span class="gift-art note" aria-hidden="true">💌</span><span class="gift-label">A little note</span>
+        <button type="button" class="gift" data-gift="letter" aria-label="Open the letter gift">
+          <span class="gift-box" aria-hidden="true"><span class="gift-lid"><span class="gift-bow"></span></span><span class="gift-body"></span></span>
+          <span class="gift-label">A letter from my heart</span>
+        </button>
+        <button type="button" class="gift" data-gift="wishes" aria-label="Open the wishes and birthday wishlist gift">
+          <span class="gift-box" aria-hidden="true"><span class="gift-lid"><span class="gift-bow"></span></span><span class="gift-body"></span></span>
+          <span class="gift-label">Our wishes</span>
         </button>
       </div>
-      <button type="button" class="pill primary" data-next="tulips">Come have a look&nbsp; →</button>
+      <p class="gift-instruction">Pick whichever little box you feel like opening first. ♡</p>
+    </section>
+
+
+    <section class="page centered gift-opening-page" id="page-gift-opening" aria-labelledby="opening-title">
+      <nav class="nav-row" aria-label="Page navigation">
+        <button type="button" class="pill ghost" data-back="unlocked">← Back to the gifts</button>
+      </nav>
+      <p class="eyebrow" id="opening-eyebrow">A little surprise, wrapped for you</p>
+      <h1 class="heading" id="opening-title" tabindex="-1">This one's for you</h1>
+      <p class="subtitle" id="opening-subtitle">No rush. Open it when you're ready.</p>
+      <div class="opening-gift" id="opening-gift" aria-hidden="true">
+        <span class="gift-box opening-box"><span class="gift-lid"><span class="gift-bow"></span></span><span class="gift-body"></span></span>
+        <span class="opening-sparkle sparkle-one">✦</span>
+        <span class="opening-sparkle sparkle-two">♡</span>
+        <span class="opening-sparkle sparkle-three">✧</span>
+      </div>
+      <button type="button" class="pill primary" id="open-gift-button">Open your gift&nbsp; ♡</button>
+      <p class="opening-status" id="opening-status" aria-live="polite">A little something, just for you.</p>
     </section>
 
     <section class="page" id="page-tulips" aria-labelledby="tulips-title">
@@ -147,18 +172,63 @@
         <button type="button" class="pill ghost" data-back="playlist">← Back</button>
       </nav>
       <div class="letter-wrap">
-        <h2 class="heading" id="letter-title" tabindex="-1">A letter, just for you</h2>
-        <span class="flower-sticker" aria-hidden="true">🌸</span>
+        <h2 class="heading letter-heading" id="letter-title" tabindex="-1">A Letter From My Heart</h2>
+        <svg class="flower-branch" viewBox="0 0 120 430" aria-hidden="true">
+          <path d="M66 415C48 338 86 301 62 232S79 115 45 22" fill="none" stroke="#79966f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M58 330Q22 291 17 264Q55 271 65 312M65 225Q97 196 104 169Q73 174 61 207M53 112Q19 89 16 61Q47 67 59 98" fill="#9ab58c" stroke="#79966f" stroke-width="2"/>
+          <g fill="#f3a5bd" stroke="#d8799a" stroke-width="1.5">
+            <g transform="translate(46 42)"><ellipse cy="-13" rx="8" ry="15"/><ellipse cy="13" rx="8" ry="15"/><ellipse cx="-13" rx="15" ry="8"/><ellipse cx="13" rx="15" ry="8"/><circle r="7" fill="#f8d7a1"/></g>
+            <g transform="translate(89 166) scale(.9)"><ellipse cy="-13" rx="8" ry="15"/><ellipse cy="13" rx="8" ry="15"/><ellipse cx="-13" rx="15" ry="8"/><ellipse cx="13" rx="15" ry="8"/><circle r="7" fill="#f8d7a1"/></g>
+            <g transform="translate(58 285) scale(.82)"><ellipse cy="-13" rx="8" ry="15"/><ellipse cy="13" rx="8" ry="15"/><ellipse cx="-13" rx="15" ry="8"/><ellipse cx="13" rx="15" ry="8"/><circle r="7" fill="#f8d7a1"/></g>
+          </g>
+          <g fill="#efb1c6" stroke="#d8799a" stroke-width="1"><circle cx="23" cy="125" r="5"/><circle cx="99" cy="250" r="6"/><circle cx="32" cy="365" r="5"/></g>
+        </svg>
         <article class="letter-paper">
           <p class="letter-greeting" id="letter-greeting">My Shadow,</p>
-          <p>I made this little page because I wanted to give you something you could come back to whenever you need a reminder of how much you mean to me.</p>
-          <p>You make my days better in ways I probably don't say often enough. I'm grateful for you, and for all the little moments we get to share.</p>
-          <p>No big speech. I love you, I'm glad it's you, and I'd choose you all over again.</p>
+          <p>You make my life feel more beautiful and meaningful, and I feel so lucky to have you. I love you wholeheartedly, and I can't wait to continue loving you for the rest of my life.</p>
+          <p>You make me smile, you make me feel safe, and you bring so much happiness into my world. I know I tell you this every day, but you truly are the most beautiful person in my eyes.</p>
+          <p>Thank you for being you and for filling my heart with so much love. No matter what happens, I will always choose you.</p>
           <p id="letter-memory" class="personal-memory" hidden></p>
-          <div class="letter-sign" id="letter-sign">Always yours 💗</div>
+          <div class="letter-sign" id="letter-sign">Always, forever. 💗</div>
         </article>
-        <span class="cat-sticker" aria-hidden="true">😽</span>
+        <svg class="cat-sticker" viewBox="0 0 190 150" aria-hidden="true">
+          <path d="M25 67L14 12Q12 4 22 10L63 37Q93 22 123 38L165 12Q175 6 172 18L162 71Q178 102 151 126Q124 149 80 140Q35 136 22 107Q12 85 25 67Z" fill="#fff5ec" stroke="#815f59" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M31 41L24 19L52 39M139 39L163 20L156 48" fill="#f5b5b5" stroke="#815f59" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M53 76Q62 87 72 76M112 76Q122 87 132 76" fill="none" stroke="#654b49" stroke-width="4" stroke-linecap="round"/>
+          <path d="M87 89Q94 94 101 89" fill="none" stroke="#654b49" stroke-width="3" stroke-linecap="round"/>
+          <path d="M83 100C61 74 35 100 59 122Q72 135 94 115C113 138 144 116 127 96Q109 79 94 101Z" fill="#ef5e87" stroke="#b84269" stroke-width="3"/>
+          <path d="M30 90Q15 88 9 99M148 91Q165 88 177 98" fill="none" stroke="#815f59" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#eaa2a5"><circle cx="43" cy="96" r="5"/><circle cx="143" cy="96" r="5"/></g>
+        </svg>
         <div class="letter-next"><button type="button" class="pill primary" data-next="end">One last little thing&nbsp; →</button></div>
+      </div>
+    </section>
+
+
+    <section class="page" id="page-wishes" aria-labelledby="wishes-title">
+      <nav class="nav-row" aria-label="Page navigation">
+        <button type="button" class="pill ghost" data-back="letter">← Back</button>
+        <button type="button" class="pill" data-next="end">Finish&nbsp; →</button>
+      </nav>
+      <div class="wishes-wrap">
+        <p class="eyebrow">One more little thing I'd love to know</p>
+        <h2 class="heading" id="wishes-title" tabindex="-1">Our wishes &amp; your birthday wishlist</h2>
+        <p class="wishes-intro">I want to know the things you're dreaming of — for us, and for you. No pressure to have all the answers. Just tell me what's on your heart. ♡</p>
+        <form class="wishes-paper" id="wishes-form">
+          <label for="couple-wishes">1. What are some wishes you have for us?</label>
+          <p class="field-help">Dreams, little plans, places you'd love us to go, things you'd like us to experience together…</p>
+          <textarea id="couple-wishes" name="coupleWishes" rows="4" placeholder="I would love for us to..."></textarea>
+          <label for="birthday-wishlist">2. What's on your birthday wishlist?</label>
+          <p class="field-help">Big or small, practical or just-for-fun. I'd love to know what would make you happy.</p>
+          <textarea id="birthday-wishlist" name="birthdayWishlist" rows="4" placeholder="A few things I've been wishing for..."></textarea>
+          <label for="extra-wish">3. Anything else you'd like me to know?</label>
+          <textarea id="extra-wish" name="extraWish" rows="3" placeholder="Anything at all..."></textarea>
+          <div class="wishes-actions">
+            <button type="button" class="pill primary" id="share-wishes">Share my answers&nbsp; ♡</button>
+            <button type="button" class="pill ghost" id="download-wishes">Save as a note ↓</button>
+          </div>
+          <p class="privacy-note">Your answers stay on this device until you choose to share or save them. They are never posted to this public website.</p>
+        </form>
       </div>
     </section>
 
