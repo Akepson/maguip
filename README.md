@@ -84,3 +84,15 @@ Les trois images partagées ont été ajoutées dans `assets/` et sont utilisée
 ## Public repository notice
 
 This repository is public by choice. The three photos and all source files are therefore publicly accessible. The four-digit code is stored in client-side JavaScript and is only a playful entrance to the surprise, not a security feature. Do not store private messages, sensitive documents, or anything that should remain confidential here.
+
+
+## Publish a live preview with GitHub Pages
+
+This project is a plain static website, so it can be published directly from the repository root.
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Choose branch **main** and folder **/(root)**, then click **Save**.
+4. After GitHub finishes publishing, open: https://akepson.github.io/maguip/
+
+The repository already includes `.nojekyll`; no build step or package installation is needed. The site and its photos will be public.
