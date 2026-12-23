@@ -16,9 +16,9 @@ Dans `app.js`, vers le début du fichier, repère `APP_CONFIG` :
 - `recipientName` : le prénom ou le petit surnom de la personne ;
 - `senderName` : le prénom ou le surnom de la personne qui offre le cadeau ;
 - `sharedMemory` : un souvenir réel à glisser dans la lettre ;
-- `photoLeft` et `photoRight` : les chemins ou URL des deux photos ;
-- `photoLeftAlt` et `photoRightAlt` : une description utile des photos ;
-- `audioUrl` : le chemin ou l'URL d'un fichier audio que tu peux partager.
+- `photoLeft`, `photoRight` et `photoMemory` : les chemins des trois photos dans `assets/` ;
+- `photoLeftAlt` et `photoRightAlt` : une description utile des deux photos affichées dans les cadres ;
+- `spotifyTrackId` et `spotifyUrl` : l'identifiant et le lien du morceau Spotify. La page playlist utilise le lecteur officiel Spotify.
 
 Laisse les champs facultatifs vides tant que les bons éléments ne sont pas prêts. Le site conserve alors ses emplacements illustrés.
 
@@ -43,7 +43,7 @@ Laisse les champs facultatifs vides tant que les bons éléments ne sont pas pr�
 
 Le code à quatre chiffres est une petite porte symbolique, pas une protection de sécurité : il est vérifiable côté navigateur. Ne l'utilise pas pour protéger des informations privées.
 
-Cette version reproduit les écrans et interactions visibles dans la vidéo. Elle ne contient pas les photos, le code secret, ni le fichier audio originaux, car ces éléments ne sont pas fournis dans la vidéo.
+Cette version reprend les écrans et interactions visibles dans la vidéo. Les photos personnelles fournies par Lou sont maintenant rangées dans `assets/`. Le morceau est intégré avec le lecteur Spotify officiel ; il nécessite une connexion et peut être ouvert dans Spotify.
 
 
 ## Decisions confirmed
