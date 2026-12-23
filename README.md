@@ -68,3 +68,19 @@ When refining the screens, compare them against the video and keep the same sequ
 6. Final “Always & forever” screen.
 
 A change is only considered an improvement when it makes the recreation more faithful, more usable or more personal without changing the reference's character.
+
+
+## Personalisation actuelle
+
+Les informations fournies pour la surprise sont déjà enregistrées dans `app.js` :
+
+- Recipient: **My Shadow**
+- Signature: **Lou**
+- Secret code: **0508**
+- Spotify track: [Open in Spotify](https://open.spotify.com/track/6QKpHmO41jkd9pTp0FfmHs)
+
+Les trois images partagées ont été ajoutées dans `assets/` et sont utilisées dans les cadres photo et la page des tulipes. Le champ `sharedMemory` reste vide pour le moment : il sera rempli uniquement avec un souvenir réel choisi par Lou.
+
+## Public repository notice
+
+This repository is public by choice. The three photos and all source files are therefore publicly accessible. The four-digit code is stored in client-side JavaScript and is only a playful entrance to the surprise, not a security feature. Do not store private messages, sensitive documents, or anything that should remain confidential here.
