@@ -15,9 +15,38 @@ const APP_CONFIG = {
   artistName: 'PICKED FOR YOU'
 };
 
-const pages = ['code', 'unlocked', 'tulips', 'playlist', 'letter', 'end'];
+const pages = ['code', 'unlocked', 'gift-opening', 'tulips', 'playlist', 'letter', 'wishes', 'end'];
+const giftDetails = {
+  tulips: {
+    title: 'Some flowers',
+    eyebrow: 'A little colour, just for you',
+    subtitle: 'I wish I could hand these to you right now.',
+    status: 'A little bouquet, picked with you in mind.'
+  },
+  playlist: {
+    title: 'A song for us',
+    eyebrow: 'Something to listen to together',
+    subtitle: 'Some songs just make me think of you.',
+    status: 'Turn the volume up a little. ♡'
+  },
+  letter: {
+    title: 'A letter from my heart',
+    eyebrow: 'A few words I wanted you to have',
+    subtitle: 'Some things are easier to put into a letter.',
+    status: 'This one comes straight from my heart.'
+  },
+  wishes: {
+    title: 'Our wishes',
+    eyebrow: 'A little space for your dreams',
+    subtitle: 'I want to hear what you are wishing for.',
+    status: 'This gift is all about the things you dream of.'
+  }
+};
+
 let enteredCode = '';
 let currentPage = 'code';
+let selectedGift = 'tulips';
+let giftOpenTimer;
 let toastTimer;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -29,6 +58,38 @@ function showPage(name) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   const heading = $('#page-' + name + ' h1, #page-' + name + ' h2');
   if (heading) heading.focus({ preventScroll: true });
+}
+
+function startGiftOpening(target) {
+  if (!giftDetails[target]) return;
+  selectedGift = target;
+  const gift = giftDetails[target];
+  $('#opening-title').textContent = gift.title;
+  $('#opening-eyebrow').textContent = gift.eyebrow;
+  $('#opening-subtitle').textContent = gift.subtitle;
+  $('#opening-status').textContent = gift.status;
+  $('#open-gift-button').disabled = false;
+  $('#open-gift-button').textContent = 'Open your gift  ♡';
+  $('#opening-gift').classList.remove('is-opening');
+  window.clearTimeout(giftOpenTimer);
+  showPage('gift-opening');
+}
+
+function openSelectedGift() {
+  const button = $('#open-gift-button');
+  const box = $('#opening-gift');
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'A little surprise…';
+  $('#opening-status').textContent = 'Here it comes. ♡';
+  box.classList.remove('is-opening');
+  void box.offsetWidth;
+  box.classList.add('is-opening');
+  giftOpenTimer = window.setTimeout(() => {
+    showPage(selectedGift);
+    button.disabled = false;
+    box.classList.remove('is-opening');
+  }, 850);
 }
 
 function renderCode() {
@@ -45,7 +106,7 @@ function toast(message) {
   element.textContent = message;
   element.classList.add('show');
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => element.classList.remove('show'), 2600);
+  toastTimer = window.setTimeout(() => element.classList.remove('show'), 2800);
 }
 
 function pressKey(key) {
@@ -81,7 +142,8 @@ document.addEventListener('keydown', event => {
 });
 $$('[data-next]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.next)));
 $$('[data-back]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.back)));
-$$('[data-goto]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.goto)));
+$$('[data-gift]').forEach(button => button.addEventListener('click', () => startGiftOpening(button.dataset.gift)));
+$('#open-gift-button').addEventListener('click', openSelectedGift);
 $('#restart').addEventListener('click', () => {
   enteredCode = '';
   renderCode();
@@ -95,7 +157,8 @@ function addPhoto(targetId, source, altText) {
   image.src = source;
   image.alt = altText;
   image.loading = 'lazy';
-  $(targetId).replaceChildren(image);
+  const target = $(targetId);
+  if (target) target.replaceChildren(image);
 }
 addPhoto('#photo-left', APP_CONFIG.photoLeft, APP_CONFIG.photoLeftAlt);
 addPhoto('#photo-right', APP_CONFIG.photoRight, APP_CONFIG.photoRightAlt);
@@ -111,7 +174,7 @@ if (APP_CONFIG.sharedMemory.trim()) {
   memory.hidden = false;
 }
 if (APP_CONFIG.senderName.trim()) {
-  $('#letter-sign').textContent = 'All my love, ' + APP_CONFIG.senderName.trim() + ' ♡';
+  $('#letter-sign').textContent = 'Always, forever. 💗 — ' + APP_CONFIG.senderName.trim();
 }
 $('#track-title').textContent = APP_CONFIG.trackTitle;
 $('#artist-name').textContent = APP_CONFIG.artistName;
@@ -125,4 +188,68 @@ if (spotifyPlayer && /^[A-Za-z0-9]+$/.test(APP_CONFIG.spotifyTrackId)) {
 }
 if (spotifyOpen) spotifyOpen.href = APP_CONFIG.spotifyUrl;
 
+function buildWishNote() {
+  const coupleWishes = $('#couple-wishes').value.trim();
+  const birthdayWishlist = $('#birthday-wishlist').value.trim();
+  const extraWish = $('#extra-wish').value.trim();
+  if (!coupleWishes && !birthdayWishlist && !extraWish) {
+    toast('Add a few words first. I would love to hear them. ♡');
+    return '';
+  }
+  const recipient = APP_CONFIG.recipientName || 'you';
+  const lines = [
+    'A few wishes from ' + recipient,
+    '',
+    'FOR US',
+    coupleWishes || 'Not filled in yet.',
+    '',
+    'BIRTHDAY WISHLIST',
+    birthdayWishlist || 'Not filled in yet.',
+    '',
+    'ONE MORE THING',
+    extraWish || 'Not filled in yet.',
+    '',
+    'Sent with love to ' + APP_CONFIG.senderName + '.'
+  ];
+  return lines.join('\n');
+}
+
+function downloadWishNote(note) {
+  const file = new Blob([note], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'my-wishes-for-Lou.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Your note is ready to keep or send. ♡');
+}
+
+$('#download-wishes').addEventListener('click', () => {
+  const note = buildWishNote();
+  if (note) downloadWishNote(note);
+});
+
+$('#share-wishes').addEventListener('click', async () => {
+  const note = buildWishNote();
+  if (!note) return;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'My wishes for us', text: note });
+      return;
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(note);
+    toast('Copied! You can paste your note in a message to Lou. ♡');
+  } catch (error) {
+    downloadWishNote(note);
+  }
+});
+
+$('#wishes-form').addEventListener('submit', event => event.preventDefault());
 renderCode();
