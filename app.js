@@ -103,6 +103,7 @@ addPhoto('#photo-memory', APP_CONFIG.photoMemory, 'A little memory to keep close
 
 if (APP_CONFIG.recipientName.trim()) {
   $('#unlock-subtitle').textContent = 'I tucked a few little things in here for you, ' + APP_CONFIG.recipientName.trim() + '.';
+  $('#letter-greeting').textContent = APP_CONFIG.recipientName.trim() + ',';
 }
 if (APP_CONFIG.sharedMemory.trim()) {
   const memory = $('#letter-memory');
