@@ -214,7 +214,9 @@
         <p class="eyebrow">One more little thing I'd love to know</p>
         <h2 class="heading" id="wishes-title" tabindex="-1">Our wishes &amp; your birthday wishlist</h2>
         <p class="wishes-intro">I want to know the things you're dreaming of — for us, and for you. No pressure to have all the answers. Just tell me what's on your heart. ♡</p>
-        <form class="wishes-paper" id="wishes-form">
+        <form class="wishes-paper" id="wishes-form" action="https://formspree.io/f/mkjbkpvp" method="POST">
+          <input type="hidden" name="_subject" value="A little note from My Shadow — Maguip">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <label for="couple-wishes">1. What are some wishes you have for us?</label>
           <p class="field-help">Dreams, little plans, places you'd love us to go, things you'd like us to experience together…</p>
           <textarea id="couple-wishes" name="coupleWishes" rows="4" placeholder="I would love for us to..."></textarea>
@@ -224,10 +226,11 @@
           <label for="extra-wish">3. Anything else you'd like me to know?</label>
           <textarea id="extra-wish" name="extraWish" rows="3" placeholder="Anything at all..."></textarea>
           <div class="wishes-actions">
-            <button type="button" class="pill primary" id="share-wishes">Share my answers&nbsp; ♡</button>
+            <button type="submit" class="pill primary" id="share-wishes">Send my wishes&nbsp; ♡</button>
             <button type="button" class="pill ghost" id="download-wishes">Save as a note ↓</button>
           </div>
-          <p class="privacy-note">Your answers stay on this device until you choose to share or save them. They are never posted to this public website.</p>
+          <p class="wishes-status" id="wishes-status" role="status" aria-live="polite"></p>
+          <p class="privacy-note">When you press send, your answers are sent to Lou's private inbox through Formspree. They are not published on this website.</p>
         </form>
       </div>
     </section>
