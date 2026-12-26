@@ -232,24 +232,55 @@ $('#download-wishes').addEventListener('click', () => {
   if (note) downloadWishNote(note);
 });
 
-$('#share-wishes').addEventListener('click', async () => {
+const wishesForm = $('#wishes-form');
+const wishesSubmitButton = $('#share-wishes');
+const wishesStatus = $('#wishes-status');
+
+wishesForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
   const note = buildWishNote();
   if (!note) return;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'My wishes for us', text: note });
-      return;
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;
-    }
-  }
+
+  const originalButtonText = wishesSubmitButton.textContent;
+  wishesSubmitButton.disabled = true;
+  wishesSubmitButton.textContent = 'Sending…';
+  wishesStatus.textContent = 'Sending your wishes… ♡';
+
   try {
-    await navigator.clipboard.writeText(note);
-    toast('Copied! You can paste your note in a message to Lou. ♡');
+    const formData = new FormData(wishesForm);
+    formData.append('recipient', APP_CONFIG.recipientName);
+    formData.append('sender', APP_CONFIG.senderName);
+
+    const response = await fetch(wishesForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: { Accept: 'application/json' }
+    });
+
+    let result = {};
+    try {
+      result = await response.json();
+    } catch (error) {
+      result = {};
+    }
+
+    if (!response.ok) {
+      const details = Array.isArray(result.errors)
+        ? result.errors.map(item => item.message).filter(Boolean).join(' ')
+        : '';
+      throw new Error(details || 'The form could not be sent right now.');
+    }
+
+    wishesForm.reset();
+    wishesStatus.textContent = 'Sent with love. Your answers are on their way to Lou. ♡';
+    toast('Your wishes are on their way to Lou. ♡');
   } catch (error) {
-    downloadWishNote(note);
+    wishesStatus.textContent = 'I could not send your wishes just now. Please try again, or save them as a note. ♡';
+    toast('Your wishes could not be sent. Please try again. ♡');
+  } finally {
+    wishesSubmitButton.disabled = false;
+    wishesSubmitButton.textContent = originalButtonText;
   }
 });
-
-$('#wishes-form').addEventListener('submit', event => event.preventDefault());
 renderCode();
