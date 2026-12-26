@@ -580,3 +580,19 @@ button:focus-visible { outline: 3px solid rgba(189,53,103,.5); outline-offset: 3
   .flower-branch { width: 58px; }
   .cat-sticker { width: 88px; }
 }
+
+
+/* Submission feedback for the private wishes email. */
+.wishes-status {
+  min-height: 20px;
+  margin: 14px auto 0;
+  color: #a34f6b;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.wishes-actions .pill:disabled {
+  opacity: .7;
+  cursor: wait;
+}
